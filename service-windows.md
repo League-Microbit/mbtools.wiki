@@ -2,7 +2,7 @@
 
 > The sc.exe commands install-service prints, the named pipe, and what is untested.
 
-<!-- meta: {"order":40,"tags":["windows","sc.exe","service","untested"],"updated":"2026-09-24"} -->
+<!-- meta: {"order":40,"tags":["windows","sc.exe","service","untested"],"updated":"2026-11-01"} -->
 
 # Service on Windows (not hardware-verified)
 
@@ -11,6 +11,12 @@
 > covered only by unit tests with fakes. Nobody has run it against a real
 > micro:bit on Windows. Expect rough edges, and please record what you
 > find.
+
+> **`mbregistry service ...` is not supported on Windows.** Every
+> `service` subcommand (`install`, `uninstall`, `start`, `stop`,
+> `restart`, `status`) exits nonzero with `mbregistry: service ... is not
+> supported on Windows`. The hidden `mbregistry install-service`, deprecated
+> on Linux and macOS, is still the Windows install path.
 
 ## Install
 
@@ -46,6 +52,7 @@ sc.exe start mbregistry
 | Database | `%ProgramData%\mbregistry\devices.db` |
 | Local API | named pipe `\\.\pipe\mbregistry` (clients use it automatically) |
 | TCP ports | same as other platforms: 7440, 7442, 7443, 7444, 7445 |
+| Not on the pipe | `watch`, `stream`, `flash` and `register_board` are Unix-socket / TCP only |
 
 ## Operate
 
@@ -57,8 +64,8 @@ sc.exe delete mbregistry
 ```
 
 **Logs:** a service's stdout/stderr are not captured anywhere. To see
-output, stop the service and run `C:\mbtools\Scripts\mbregistry run` in a
-console.
+output, stop the service and run `C:\mbtools\Scripts\mbregistry service run`
+in a console.
 
 ## Firewall
 
